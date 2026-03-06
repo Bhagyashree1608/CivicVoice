@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CivicVoice | Admin Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1E3A8A 0%, #0EA5E9 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        .btn-login {
+            background: #1E3A8A;
+            color: white;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-login:hover { background: #142d6d; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="text-center mb-4">
+        <i class="fas fa-user-shield fa-3x text-primary mb-3"></i>
+        <h3 class="fw-bold">Admin Portal</h3>
+        <p class="text-muted small">Enter credentials to access /admin</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-danger py-2 small">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="/admin" method="POST">
+    <div class="mb-3">
+        <label class="form-label small fw-bold">Email Address</label>
+        <input type="email" name="email" class="form-control" placeholder="admin123@gmail.com" required>
+    </div>
+    <div class="mb-4">
+        <label class="form-label small fw-bold">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+    </div>
+    <button type="submit" class="btn btn-login">Authorize Access</button>
+</form>
+    
+    <div class="text-center mt-4">
+        <a href="/" class="text-decoration-none small text-muted"><i class="fas fa-arrow-left me-1"></i> Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

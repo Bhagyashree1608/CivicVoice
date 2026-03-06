@@ -1,0 +1,52 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F8FAFC;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(90deg, #1E3A8A, #0EA5E9);
+}
+
+.btn-accent {
+    background-color: #14B8A6;
+    color: white;
+    border-radius: 25px;
+}
+
+.btn-accent:hover {
+    background-color: #0D9488;
+}
+
+/* Hero */
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(30,58,138,0.8), rgba(14,165,233,0.8)),
+                url("https://images.unsplash.com/photo-1529101091764-c3526daf38fe");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Stats */
+.stat-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+}
+
+.stat-card h2 {
+    color: #1E3A8A;
+    font-weight: 700;
+}
+
+/* Footer */
+.footer {
+    background: #1E3A8A;
+    color: white;
+}
